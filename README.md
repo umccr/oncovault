@@ -1,93 +1,47 @@
 # OncoVault
 
+<!-- Landing page only, capped at 60 lines by a pre-commit hook. Do not add content here: put a
+     new how-to or note in its own docs/dev/<topic>.md and add one line to the Index in docs/README.md. -->
+
+The pipeline result data warehouse dbt project.
+
 For project documentation, please refer to https://github.com/umccr/orcahouse-doc
 
-## Development
+For data warehouse issue tracking, please submit an issue to https://github.com/umccr/orcahouse-project/issues
 
-Create a Python virtual environment (any method) and install the dev toolchain [requirements](requirements.txt).
+## Quickstart
 
-See [README_DEV.md](README_DEV.md) for more _comprehensive_ setup details.
+Most of us develop with an agent (Claude Code or Kiro), against the remote OncoVault dev environment.
 
-```
-conda activate oncovault
-make install
-make check
-```
+1. **Set up and connect** (you run this; it is interactive):
 
-We need an authenticated AWS session as we are developing against the remote OncoVault dev environment.
+   ```
+   python3 -m venv .venv && source .venv/bin/activate   # or conda, uv
+   make install && make check
 
-Use your usual AWS CLI setup to authenticate.
+   export AWS_PROFILE=unimelb-warehouse-prod-poweruser
+   aws sso login                             # any AWS login method
 
-For example:
-```
-export AWS_PROFILE=unimelb-warehouse-prod-poweruser
-aws sso login
-```
+   make env                                  # writes .env from SSM
+   dbt deps                                  # once per clone, and after dbt clean
+   dbt debug                                 # expect: All checks passed!
+   ```
 
-Make the env file.
-```
-make env
-```
+   Details: [docs/dev/README.md](docs/dev/README.md) and [docs/dev/dbt-usage.md](docs/dev/dbt-usage.md).
 
-Run the dbt debug command to check the connection.
-```
-dbt debug
-```
-
-You should expect to see a successful connection.
-```
-<...>
-00:41:41  Registered adapter: athena=1.10.1
-00:41:43    Connection test: [OK connection ok]
-
-00:41:43  All checks passed!
-```
-
-## dbt
-
-The dbt has multiple targets. You can `dbt --help` for more details.
-
-```
-dbt debug
-dbt clean
-dbt deps
-dbt compile
-dbt build
-dbt seed
-dbt run
-dbt test
-```
-
-You can run a specific model by name.
-```
-dbt run -s hub_workflow_run
-```
-
-Running the incremental model won't be updated upon the consecutive run. 
-You can pass `--full-refresh` flag to reload from the beginning all over again.
-BUT. Doing so will lose the model's historical `load_datetime` history.
-```
-dbt run -s hub_workflow_run --full-refresh
-```
-
-Or like so.
-
-```
-dbt run -s models/dcl/raw_vault/amber
-```
-
-```
-dbt test -s models/dcl/raw_vault/amber
-```
-
-```
-dbt run -s models/dcl/raw_vault/amber --full-refresh
-```
+2. **Make a change** with your agent, spec first:
+   [docs/dev/spec-driven.md](docs/dev/spec-driven.md).
 
 ## Athena
 
-* Login to the Data Warehouse AWS account console using `AWSPowerUserAccess` role.
-* Navigate to the Athena QueryEditor.
-* Select the `Workgroup: development`.
-* Select the `Data source: AwsDataCatalog`.
-* Select the `Database: oncovault_dev_dcl`.
+To query the dev warehouse in a browser:
+
+1. Log in to the Data Warehouse AWS account console with the `AWSPowerUserAccess` role.
+2. Open the Athena Query Editor.
+3. Select the `Workgroup: development`.
+4. Select the `Data source: AwsDataCatalog`.
+5. Select the `Database: oncovault_dev_dcl`.
+
+## Documentation
+
+See [docs/](docs/README.md) for setup, architecture, how-to guides and decision records.

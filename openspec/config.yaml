@@ -1,0 +1,34 @@
+schema: spec-driven
+
+# Injected into every artifact's instructions. Keep it to constraints an agent cannot infer;
+# agent rules live in AGENTS.md and how we use OpenSpec is in docs/dev/spec-driven.md.
+context: |
+  OncoVault is a dbt (SQL) project on Amazon Athena with Iceberg tables on S3: Data Vault 2.0
+  raw/business vault plus per-tool marts over pipeline result sources (TidyWigits is one of
+  several). Read AGENTS.md before writing artifacts.
+  Never include real patient, sample, library or portal run identifiers or query results in
+  artifacts; use synthetic examples.
+  Long-lived context lives outside OpenSpec: docs/architecture/ (how it is built) and
+  docs/decisions/ (why). Link to them instead of repeating them.
+
+rules:
+  proposal:
+    - For a retrospective baseline, say so in Why and state that no code changes.
+    - If the change touches the raw vault, mart columns, or an existing spec, say that a maintainer should review it as a draft PR before apply.
+  specs:
+    - Describe observable behaviour (tables, columns, run outcomes), not macro internals.
+    - Use synthetic values in scenarios (e.g. `L_A`, `run_1`), never real IDs.
+  design:
+    - State the affected layers and models, and the downstream impact (dbt `+` selector).
+    - For incremental vault models, state whether a full refresh is needed and whether load history is preserved. A raw vault refresh is a design warning that needs a maintainer.
+    - Call out any change to mart columns, as marts are a contract for consumers.
+    - If raw vault `_schema.yml` changes, regenerate it with `make up-schema-<tool>` (docs/dev/schema-sync.md); do not hand-edit it.
+  tasks:
+    - Include validating the change against the dev target (`dbt build -s <model>+`) and running `make check`.
+    - Include updating docs/ or adding a decision record when the change alters structure or makes a real decision.
+
+operations:
+  archive:
+    guidance:
+      - Promote structural outcomes to docs/architecture/ and real decisions to docs/decisions/ in the same branch.
+      - After archiving, fix relative links in the archived proposal.md and design.md; the folder moves one level deeper.

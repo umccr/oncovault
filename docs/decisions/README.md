@@ -45,3 +45,4 @@ Status values: Proposed, Accepted, Superseded by NNNN.
 |------|--------------------------------------------------------------------------|----------|
 | 0001 | [Record architecture decisions](0001-record-architecture-decisions.md)   | Accepted |
 | 0002 | [Spec-driven changes with OpenSpec](0002-adopt-openspec.md)              | Accepted |
+| 0003 | [Raw vault: library and workflow run hubs, results as link satellites](0003-raw-vault-hubs-link-and-satellites.md) | Accepted |

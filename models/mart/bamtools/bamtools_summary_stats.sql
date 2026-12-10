@@ -12,7 +12,7 @@ with transformed as (
 
     select
         wfl.portal_run_id,
-        cast(parse_datetime(substr(portal_run_id, 1, 8), 'yyyymmdd') as date) as portal_run_date,
+        {{ portal_run_date('portal_run_id') }} as portal_run_date,
         lib.library_id,
         sat.tot_region_bases,
         sat.tot_reads,

@@ -1,2 +1,6 @@
-dbt-core==1.12.3
-dbt-athena==1.11.0
+# The dbt v2 does not support dbt-athena adapter yet.
+# https://docs.getdbt.com/docs/dbt-versions/dbt-upgrade/upgrading-to-v2?version=2.1#supported-adapters
+# Watch this ticket: https://github.com/dbt-labs/dbt/issues/16252
+# We shall keep it to v1 for now and revisit in 2027. ~victor
+dbt-core==1.12.8
+dbt-athena==1.11.3

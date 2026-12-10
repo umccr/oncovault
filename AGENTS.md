@@ -41,6 +41,7 @@ Setup and commands: [README.md](README.md), [docs/dev/README.md](docs/dev/README
 - Raw vault models are incremental Iceberg tables (`merge`, partitioned by `load_date`). Keep
   their config consistent with the neighbouring models.
 - Reuse `macros/generate_hash_diff.sql` rather than re-implementing hash diffs.
+- Derive `portal_run_date` with `macros/portal_run_date.sql`, never inline.
 - Do not hand-edit generated `_schema.yml` files under `models/dcl/raw_vault/<tool>/`;
   regenerate them with `make up-schema-<tool>`. See [schema-sync.md](docs/dev/schema-sync.md).
 - dbt is in `.venv/` (or the developer's conda env). Each shell call starts fresh, so activate

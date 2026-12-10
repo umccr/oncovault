@@ -12,7 +12,7 @@ with transformed as (
 
     select
         wfl.portal_run_id,
-        cast(parse_datetime(substr(portal_run_id, 1, 8), 'yyyymmdd') as date) as portal_run_date,
+        {{ portal_run_date('portal_run_id') }} as portal_run_date,
         sat.batch_id,
         sat.batch_date,
         sat.batch_file_count,

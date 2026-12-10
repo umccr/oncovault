@@ -14,7 +14,7 @@ with transformed as (
 
     select distinct
         wfl.portal_run_id,
-        cast(parse_datetime(substr(portal_run_id, 1, 8), 'yyyymmdd') as date) as portal_run_date,
+        {{ portal_run_date('portal_run_id') }} as portal_run_date,
         sat.version,
         sat.date_build
     from {{ ref('hub_workflow_run') }} wfl

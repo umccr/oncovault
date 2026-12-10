@@ -50,12 +50,16 @@ workflow run level: columns `portal_run_id`, `portal_run_date`, `version` and `d
 - **THEN** `purple_version` has one row for `run_1`
 
 ### Requirement: Run date
-Every mart SHALL carry `portal_run_date`, the date derived from the first eight characters of
-`portal_run_id`.
+Every mart SHALL carry `portal_run_date`, the calendar date given by the first eight
+characters of `portal_run_id`, read as year, month and day (`yyyyMMdd`).
 
 #### Scenario: Run date from the run ID
 - **WHEN** `portal_run_id` is `20260102abcd1234`
 - **THEN** `portal_run_date` is 2026-01-02
+
+#### Scenario: Run date outside January
+- **WHEN** `portal_run_id` is `20260315abcd1234`
+- **THEN** `portal_run_date` is 2026-03-15
 
 ### Requirement: Mart storage
 Each mart SHALL be rebuilt in full on each run, as an Iceberg table stored as zstd-compressed

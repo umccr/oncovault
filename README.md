@@ -25,6 +25,7 @@ Most of us develop with an agent (Claude Code or Kiro), against the remote OncoV
    make env                                  # writes .env from SSM
    dbt deps                                  # once per clone, and after dbt clean
    dbt debug                                 # expect: All checks passed!
+   dbt run -s tidywigits_metadata
    ```
 
    Details: [docs/dev/README.md](docs/dev/README.md) and [docs/dev/dbt-usage.md](docs/dev/dbt-usage.md).
